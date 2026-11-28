@@ -1,0 +1,118 @@
+[hidden]{display:none!important}
+.opening{position:relative;isolation:isolate;min-height:560px;height:100svh;overflow:hidden;background:#05090e;color:#f5f0e6;cursor:url("walker.svg") 10 12,auto}
+.opening button{cursor:url("walker.svg") 10 12,pointer}
+#ocean{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.masthead{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:clamp(16px,4vw,46px);font-size:1.18rem;letter-spacing:.1em}
+.masthead small{display:block;font-size:.61rem;letter-spacing:.22em;color:#a9bcbd}
+#skip,#next-line,#replay{min-height:44px;border:1px solid #a9baba80;background:#091218b8;padding:8px 16px;color:#f7f0e2;font-size:.9rem}
+#skip span{display:inline;margin-left:7px}
+.opening-copy,#dialogue{position:absolute;left:50%;transform:translateX(-50%);width:min(88%,760px);text-align:center}
+.opening-copy{top:23%;pointer-events:none}
+.opening-copy h1{font-size:clamp(3rem,9vw,7rem);text-shadow:0 4px 32px #000}
+.voyage-line,.product-brand{color:#eccb96;letter-spacing:.14em;font-size:.84rem}
+.opening-copy p:last-child{color:#d9e7e6}
+#ship{position:absolute;left:50%;top:72%;width:clamp(75px,12vw,123px);min-height:0;transform:translate(-50%,-50%);padding:0;border:0;background:none;filter:drop-shadow(0 0 18px #9fe5e3a0);animation:north 19s cubic-bezier(.34,.12,.5,1) both}
+#ship:hover{filter:drop-shadow(0 0 24px #ffd492)}
+#ship svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes north{to{top:21%;transform:translate(-50%,-50%) scale(.34)}}
+#dialogue{top:48%;transform:translate(-50%,-50%)}
+#dialogue{width:min(calc(100% - 32px),840px)}
+#narration{font:700 clamp(.9rem,4.85vw,2.7rem)/1.75 "STZhongsong","Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.025em;text-shadow:0 3px 24px #000;min-height:7.15em;display:flex;flex-direction:column;justify-content:center}
+.narration-row{display:block;white-space:nowrap}
+.narration-initial{font-family:"STLiti","LiSu","STZhongsong","Songti SC","SimSun",serif;font-size:1.72em;line-height:.95;color:#f5d6a1;margin-right:.075em;text-shadow:1px 1px #795733,0 0 16px #dcb07140}
+#skip{border:0;background:transparent;border-radius:0}
+#skip:hover{text-decoration:underline;text-underline-offset:.35em}
+#narration.arrive,.product.reveal{animation:appear 1.35s ease both}
+#next-line{margin-top:clamp(14px,4vh,36px);padding:2px 10px;border:0;border-radius:50%;background:transparent;color:#e9cb97;transition:color .2s,filter .2s}
+#next-line svg{display:block;width:52px;height:44px;margin:auto;transform-origin:50% 70%;animation:next-boat-rock 2.8s ease-in-out infinite alternate}
+.next-hint{display:block;visibility:hidden;color:#8b8476;font-size:.76rem;letter-spacing:.08em}
+[data-scene="0"] .next-hint{visibility:visible}
+@keyframes next-boat-rock{from{transform:translateX(-3px) rotate(-8deg)}to{transform:translateX(3px) rotate(8deg)}}
+#next-line:hover,#next-line:focus-visible{color:#fff3d5;filter:drop-shadow(0 0 7px #edca8d90)}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+.product{background:#f6f1e7}
+.product-hero{margin:0;min-height:clamp(560px,83svh,900px);padding:clamp(90px,13vh,170px) clamp(24px,7vw,110px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;color:#f9f2e4;text-align:left}
+.product-hero{background-color:#08141b;background-image:linear-gradient(90deg,#061017f5 0%,#08151cbd 34%,#08151c22 73%,transparent),url("chasing-light.png");background-size:cover;background-position:center,center 54%}
+.product-hero h1{font-size:clamp(3rem,8vw,7rem);outline:none;text-shadow:0 3px 24px #04090e}
+.product-hero h1 span{display:block;font-size:clamp(1.25rem,2.8vw,2.65rem);line-height:1.45;margin:.3em 0}
+.product-actions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:620px){
+  .product-hero{justify-content:flex-end;min-height:690px;min-height:max(610px,85svh);padding:48px 22px;background-image:linear-gradient(0deg,#061017 0%,#08151cee 23%,#08151c65 53%,transparent 72%),url("chasing-light.png");background-position:center,69% 42%}
+}
+.product-tagline{color:#eccb96;margin-bottom:24px}
+.product-link,#replay{display:inline-block;vertical-align:middle;margin:4px;padding:8px 16px;border-radius:8px}
+.product-link{display:inline-flex;align-items:center;justify-content:center;text-align:center;background:#edd3a9;color:#172d32;text-decoration:none}
+.voyage{max-width:1000px;margin:auto;padding:clamp(28px,7vw,70px) clamp(16px,5vw,48px) 0}
+.voyage h2{font-size:clamp(1.55rem,4vw,2.5rem);margin-bottom:10px}
+.voyage a{display:inline-block;color:#154e58;margin-top:16px}
+.ports{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:20px 0}
+.ports li{border:1px solid #9caea6;border-radius:30px;padding:3px 11px}
+.ports li:not(:last-child)::after{content:" →";color:#426563}
+.travel-info p+p{margin-top:8px}
+#sample header h2{font-size:clamp(2rem,6vw,4rem);line-height:1.2}
+@media(prefers-reduced-motion:reduce){#ship,#narration.arrive,.product.reveal{animation:none}}
+
+#scene-art,#starburst{position:absolute;inset:0;pointer-events:none}
+#scene-art svg{position:absolute;display:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;color:#e1c699}
+[data-scene="1"] #scene-art .star-reader,[data-scene="1"] #scene-art .rope-handler,[data-scene="2"] #scene-art .storm-boat,[data-scene="3"] #scene-art .coastlines{display:block;animation:appear 1.5s both}
+.star-reader,.rope-handler{top:54%;width:clamp(58px,14vw,170px)}
+.star-reader{left:6%}.rope-handler{right:6%}
+[data-scene="2"] #scene-art .storm-boat{left:5%;bottom:4%;width:clamp(75px,14vw,165px);color:#c6dae7;rotate:-16deg}
+@keyframes storm-heading{
+  from{translate:0 0}
+  to{translate:min(18vw,175px) 0}
+}
+[data-scene="2"] #scene-art .storm-boat{
+  top:auto;bottom:calc(4% + var(--swell,0px));
+  animation:appear .6s both,storm-heading 9.2s linear both,storm-swell 3.1s linear(0, .0381, .1464, .3087, .5, .6913, .8536, .9619, 1) infinite,boat-roll 1.65s ease-in-out infinite alternate
+}
+@property --swell{syntax:"<length>";inherits:false;initial-value:0px}
+@keyframes storm-swell{0%,100%{--swell:0px}50%{--swell:32px}}
+.lightning #ocean,.lightning #scene-art,.lightning #dialogue{animation:lightning-jolt .21s linear}
+@keyframes lightning-jolt{
+  0%,100%{translate:0 0}
+  20%{translate:-5px 3px}
+  42%{translate:4px -3px}
+  65%{translate:-3px 1px}
+  82%{translate:2px -1px}
+}
+@keyframes boat-roll{from{transform:rotate(7deg)}to{transform:rotate(-7deg)}}
+#scene-art .coastlines{inset:50% auto auto 50%;width:min(92%,960px);transform:translate(-50%,-50%);color:#e1c69953;stroke-width:1.35}
+#starburst{visibility:hidden;z-index:3}
+#starburst.active{visibility:visible;background:radial-gradient(circle closest-side,#fff9e6 0%,#fff1c996 23%,transparent 100%);animation:star-flare .96s ease-out both}
+#starburst i{position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:#fff4d4;box-shadow:0 0 12px 3px #ffe0a3;animation:star-flight .96s ease-out both}
+@keyframes star-flare{0%{opacity:0;transform:scale(.05)}42%{opacity:1}100%{opacity:1;transform:scale(5)}}
+@keyframes star-flight{to{transform:rotate(var(--angle)) translateX(var(--reach));opacity:0}}
+@media(max-width:670px){.star-reader,.rope-handler{top:68%}.star-reader{left:2%}.rope-handler{right:2%}}
+@media(prefers-reduced-motion:reduce){#scene-art svg,#scene-art .storm-boat,#next-line svg{animation:none!important}}
+
+
+
+
+[data-scene="3"] #scene-art .coastlines{animation:coast-reveal 5.8s linear both}
+@keyframes coast-reveal{
+  0%{clip-path:inset(0 100% 0 0);opacity:0}
+  25%{opacity:.7}
+  100%{clip-path:inset(0);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-scene="3"] #scene-art .coastlines{animation:appear 3s ease both!important}
+}
+
+#scene-art .chart-detail{inset:50% auto auto 50%;width:min(92%,960px);transform:translate(-50%,-50%);color:#e1c69969;stroke-width:1}
+[data-scene="3"] #scene-art .chart-detail{display:block;animation:appear 4s ease both}
+.chart-course{stroke-dasharray:4 5;stroke-width:1.5}
+@media(prefers-reduced-motion:no-preference){
+  .opening-copy h1{animation:opening-title 1.35s cubic-bezier(.21,.65,.34,1) both}
+  .narration.arrive .narration-row{animation:opening-title .82s ease both;animation-delay:var(--line-delay,0ms)}
+  .product.reveal .product-hero{animation:hero-arrival 1.9s ease-out both}
+  #starburst.active::before,#starburst.active::after{
+    content:"";position:absolute;left:50%;top:50%;width:22vmin;aspect-ratio:1;border-radius:50%;
+    border:1px solid #f5dbab;transform:translate(-50%,-50%);animation:star-ring .88s ease-out both;
+  }
+  #starburst.active::after{animation-delay:.12s}
+}
+@keyframes opening-title{from{opacity:0;translate:0 10px;filter:blur(3px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes hero-arrival{from{background-position:center,center 48%}to{background-position:center,center 54%}}
+@media(max-width:620px){.product.reveal .product-hero{animation:none}}
+@keyframes star-ring{from{scale:.35;opacity:.9}to{scale:3;opacity:0}}

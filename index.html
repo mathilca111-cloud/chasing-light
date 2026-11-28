@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逐光舸 · 海上传奇</title>
+<link rel="stylesheet" href="opening.css">
+<script src="english.js" defer></script>
+<script src="opening.js" defer></script>
+<link rel="stylesheet" href="voyage.css">
+<script src="daily-plan.js" defer></script>
+<script src="series-program.js" defer></script>
+<script src="ship-experience.js" defer></script>
+<script src="voyage.js" defer></script>
+<script src="coast.js" defer></script>
+<script src="language.js" defer></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f1e7;color:#142e31;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1000px;margin:auto;padding:clamp(22px,6vw,72px) clamp(16px,5vw,48px)}
+header{margin-bottom:28px}
+.eyebrow,.day-number{font-size:.83rem;font-weight:700;letter-spacing:.13em}
+h1,h2,p{margin:0}
+h1{font:700 clamp(2.5rem,8vw,5.4rem)/1.2 Georgia,"Songti SC",SimSun,serif;margin:.15em 0}
+.subtitle{font-size:clamp(1rem,3vw,1.3rem);color:#426563}
+.route{background:#0e343c;color:#fff;border-radius:20px;padding:clamp(14px,4vw,32px)}
+.route-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.route-heading h2{font-size:1.25rem}
+.route-heading span{color:#c5e1dd;font-size:.85rem}
+.stops{display:flex;justify-content:space-between;margin-top:18px;color:#e8f4ef;font-weight:700}
+.track{height:9px;border-top:2px dashed #83b8b4;margin-top:8px;position:relative}
+.track::before,.track::after{content:"";position:absolute;top:-5px;width:8px;height:8px;border-radius:50%;background:#f3c287}
+.track::before{left:0}.track::after{right:0}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #729397;background:#174852;border-radius:10px;padding:10px 4px;min-height:56px}
+button span{display:block}
+button[aria-selected="true"]{background:#f8d4a2;color:#232e2e;border-color:#f8d4a2}
+button:focus-visible,summary:focus-visible{outline:3px solid #bd7839;outline-offset:3px}
+.card{margin-top:14px;border:1px solid #d8d1c4;border-radius:20px;padding:clamp(18px,5vw,40px);background:#fffcf6}
+.card[data-type="sea"]{background:#e2f0ef;border-color:#adcecd}
+.badge{display:inline-block;font-weight:750;background:#f5e4c9;padding:3px 12px;border-radius:30px;margin-bottom:10px}
+[data-type="sea"] .badge{background:#11535f;color:white}
+.card h2{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.3}
+.timing{color:#3d6366;margin-top:5px}
+.story{margin-top:15px;max-width:38em}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 0}
+.fields div{border-top:1px solid #879e9e;padding-top:8px;min-width:0}
+dt{font-size:.88rem;color:#345356}dd{margin:0;min-height:1.5em;overflow-wrap:anywhere}
+details,.note{margin-top:14px;color:#3d5654}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:6px;max-width:42em}
+.note{font-size:.88rem}
+@media(max-width:420px){button{font-size:.88rem}.day-number{letter-spacing:.04em}}
+</style>
+</head>
+<body>
+<div class="language-switch" role="group" aria-label="语言 / Language"><button type="button" data-lang="zh-CN" aria-pressed="true" aria-label="中文">CH</button><button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button></div>
+<section class="opening" id="opening" aria-label="逐光舸开场">
+<canvas id="ocean" aria-hidden="true"></canvas>
+<div class="masthead"><span>逐光舸 <small>CHASING LIGHT</small></span><button id="skip" type="button">跳过 <span aria-hidden="true">→</span></button></div>
+<div class="opening-copy" id="invitation">
+<p class="voyage-line">以信仰启航，破浪探昔辉，逐光见新章！</p>
+<h1>循星入海</h1>
+<p>点击逐光舸，开启航程</p>
+</div>
+<button id="ship" type="button" aria-label="登上逐光舸，播放开场">
+<svg class="ship-art" viewBox="0 0 100 141" aria-hidden="true">
+<defs>
+  <linearGradient id="hull-finish"><stop stop-color="#839ba1"/><stop offset=".45" stop-color="#f7eed9"/><stop offset="1" stop-color="#9aacb1"/></linearGradient>
+  <linearGradient id="deck-finish" x2="0" y2="1"><stop stop-color="#bfb18f"/><stop offset="1" stop-color="#52686b"/></linearGradient>
+</defs>
+<path d="M50 2C67 16 77 42 77 70v43l-10 19H33l-10-19V70C23 42 33 16 50 2Z" fill="url(#hull-finish)" stroke="#fff5da" stroke-width="1.5"/>
+<path d="M50 12C63 28 68 46 68 68v39l-7 12H39l-7-12V68c0-22 5-40 18-56Z" fill="url(#deck-finish)" stroke="#f5e7cb" stroke-width="1"/>
+<path d="M37 52q13-16 26 0v39l-4 7H41l-4-7Z" fill="#21414b" stroke="#172d38" stroke-width="2"/>
+<path d="M42 54h16M42 62h16M42 70h16M42 78h16M42 86h16" stroke="#ffd79a" stroke-width="2.5" stroke-dasharray="3 1.3"/>
+<path d="M49 22v15m-8-7h18M34 105h32m-27 7h22m-19 6h16" fill="none" stroke="#f8f1dd" stroke-width="1.5"/>
+<path d="M27 68v38m46-38v38" stroke="#ffdd9c" stroke-width="2.4" stroke-dasharray="2 5"/>
+<circle cx="30" cy="60" r="2" fill="#f28d77"/><circle cx="70" cy="60" r="2" fill="#91d5b4"/>
+</svg>
+</button>
+<div id="scene-art" aria-hidden="true"></div>
+<div id="starburst" aria-hidden="true"></div>
+<div id="dialogue" hidden>
+<p id="narration" role="status" aria-atomic="true"></p>
+<button id="next-line" type="button" aria-label="继续下一幕" title="继续下一幕">
+<svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M31 5v28m2-24 13 20H33M28 14 17 29h11M13 33h39l-7 8H21Z"/>
+<path d="M7 45q6-3 12 0t12 0 12 0 12 0" opacity=".48"/>
+</svg>
+<span class="next-hint">点击逐光舸以继续</span>
+</button>
+</div>
+</section>
+<section id="product" class="product" hidden aria-labelledby="product-title">
+<header class="product-hero">
+<p class="product-brand">逐光舸 · CHASING LIGHT</p>
+<h1 id="product-title" tabindex="-1">海上传奇<span>从神祇守护到失落文明的追寻</span></h1>
+<p class="product-tagline">以信仰启航，破浪探昔辉，逐光见新章！</p>
+<p class="series-kicker">四段单向航程串联 11 座港城。可选一段独立出发，也可连选多段，一路从广州航至纽约。每段都有自己的主题、驻航阵容和岸上体验。</p>
+<div class="product-actions">
+<a class="product-link" href="#stops">了解更多</a>
+<button class="product-link" id="open-fares" type="button" aria-haspopup="dialog">分段票价与返程</button>
+<button id="open-company" class="product-link" type="button" aria-controls="company" aria-expanded="false">船上团队与演出</button>
+<a class="product-link" id="open-decks" href="#deck-guide">船舱布局</a>
+<button id="replay" type="button">重新浏览</button>
+</div>
+</header>
+<div class="voyage-tools">
+<button class="booking-float" id="book" type="button" aria-haspopup="dialog">立即预订</button>
+<div class="language-switch" role="group" aria-label="语言 / Language"><button type="button" data-lang="zh-CN" aria-pressed="true" aria-label="中文">CH</button><button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button></div>
+</div>
+<section id="company" hidden aria-labelledby="company-title">
+<h2 id="company-title" tabindex="-1">船上团队与演出</h2>
+<section class="company-leg"><h3>第 1 段 · 广州 → 新加坡</h3>
+<div class="cast-pair"><article class="cast-profile"><div class="cast-photo" aria-hidden="true" style="--x:0%;--y:0%"></div><div><h4 data-bilingual><span lang="zh-CN">梁韵秋</span><span lang="en">Liang Yunqiu</span></h4><strong>粤剧领衔主演</strong><p>梁韵秋以花旦见长，在广府戏台上尤以长腔和细腻的念白为人熟知。她带着折子戏巡演至新加坡与温哥华，也为海外粤剧票友开过唱腔工作坊。</p><p>她以一段《帝女花》为早茶开席。听她收住最后一个长音，台边的锣鼓才轻轻接上。</p></div></article>
+<article class="cast-profile"><div class="cast-photo" aria-hidden="true" style="--x:33.333333333333336%;--y:0%"></div><div><h4 data-bilingual><span lang="zh-CN">陈泊舟</span><span lang="en">Chen Bozhou</span></h4><strong>岭南鼓乐总监</strong><p>陈泊舟从珠江沿岸的龙舟鼓队走进剧场。他编写的群鼓作品常在岭南民乐舞台上演，也曾与海外打击乐手合作，把桨手口令写进室内乐。</p><p>从龙舟桨手的口令到《一江龙鼓》的开场，他用一面鼓把整条船的呼吸拢在一起。</p></div></article></div></section>
+<section class="company-leg"><h3>第 2 段 · 新加坡 → 比雷埃夫斯</h3>
+<div class="cast-pair"><article class="cast-profile"><div class="cast-photo" aria-hidden="true" style="--x:66.66666666666667%;--y:0%"></div><div><h4 data-bilingual><span lang="zh-CN">阿米拉·拉赫曼</span><span lang="en">Amira Rahman</span></h4><strong>海峡驻演爵士主唱</strong><p>阿米拉是新加坡爵士小剧场里熟悉的声音。她在吉隆坡与雅加达的现场演出以马来语歌谣改编见长，常用一句即兴哼唱把听众带进旋律。</p><p>在《南洋夜曲》里，她让一句码头叫卖声滑进爵士旋律，唱到副歌时再把话筒递给观众。</p></div></article>
+<article class="cast-profile"><div class="cast-photo" aria-hidden="true" style="--x:100%;--y:0%"></div><div><h4 data-bilingual><span lang="zh-CN">林维安</span><span lang="en">Lim Wei An</span></h4><strong>海峡音乐剧场艺术总监</strong><p>林维安在新加坡为多语剧场编曲，以弦乐衬托演员不同语言的声调见长。他曾带领室内乐班底赴槟城与墨尔本演出，让现场乐队成为叙事的一部分。</p><p>他为《海峡迎新夜》编配弦乐与打击乐，让渡船马达的节奏成为乐队的第一小节。</p></div></article></div></section>
+<section class="company-leg"><h3>第 3 段 · 比雷埃夫斯 → 雷克雅未克</h3>
+<div class="cast-pair"><article class="cast-profile"><div class="cast-photo" aria-hidden="true" style="--x:0%;--y:100%"></div><div><h4 data-bilingual><span lang="zh-CN">埃莱妮·马尔库</span><span lang="en">Eleni Markou</span></h4><strong>驻航戏剧导演</strong><p>马尔库长期在雅典与比雷埃夫斯创作口述剧场，擅长把普通人的家书改成双人对白。她的港口题材作品也曾以希腊语、法语双语版本在法国演出。</p><p>她把希腊港口的书信搬上舞台。演员读信，台侧的琴手用一个短句替远方的人作答。</p></div></article>
+<article class="cast-profile"><div class="cast-photo" aria-hidden="true" style="--x:33.333333333333336%;--y:100%"></div><div><h4 data-bilingual><span lang="zh-CN">尼科斯·莱卡斯</span><span lang="en">Nikos Lekas</span></h4><strong>布祖基琴首席演奏家</strong><p>莱卡斯是比雷埃夫斯雷贝蒂科乐场的常客，他的独奏以拨弦后的留白见长。在欧洲小型剧场巡演时，他常把同一首老歌分别交给布祖基琴和人声讲述。</p><p>在雷贝蒂科专场，他先独奏一遍港口小调，再请听众循着拨弦的重音打拍。</p></div></article></div></section>
+<section class="company-leg"><h3>第 4 段 · 雷克雅未克 → 纽约</h3>
+<div class="cast-pair"><article class="cast-profile"><div class="cast-photo" aria-hidden="true" style="--x:66.66666666666667%;--y:100%"></div><div><h4 data-bilingual><span lang="zh-CN">布琳娅·埃里克斯多蒂尔</span><span lang="en">Brynja Eiríksdóttir</span></h4><strong>北大西洋合唱总监</strong><p>布琳娅在雷克雅未克为室内合唱团排演无伴奏作品，尤其擅长让人声在不同方位间应答。她也曾在北欧合唱交流季带领跨国歌者演唱冰岛语作品。</p><p>她从一个人的海员号子开始，让第二声部从观众身后响起，把剧场变成一艘横渡大西洋的船。</p></div></article>
+<article class="cast-profile"><div class="cast-photo" aria-hidden="true" style="--x:100%;--y:100%"></div><div><h4 data-bilingual><span lang="zh-CN">埃纳尔·索尔松</span><span lang="en">Einar Þórsson</span></h4><strong>跨洋剧场驻航作曲家</strong><p>埃纳尔活跃于冰岛声音剧场，用港口实地录音与钢琴创作配乐。他的海岸声景曾在北欧与北美的小剧场演出，让听众凭声音辨出潮汐、码头与船舱。</p><p>在《横渡大西洋朗读剧》中，他把录下的风声与钢琴留白交织，让一封跨洋来信有了呼吸。</p></div></article></div></section>
+<section class="crew-gallery"><h3>船上服务团队</h3><div class="crew-grid">
+<article><img src="crew-1.webp" alt="" loading="lazy" width="768" height="512"><h4>客房服务团队</h4><p>负责客舱清洁、布草更换与客房需求，协助处理旅途中所需的物品与服务。</p></article>
+<article><img src="crew-2.webp" alt="" loading="lazy" width="768" height="512"><h4>演艺团队</h4><p>驻航演员、乐手、编导与舞台技术人员负责四段主题演出及船上工作坊。</p></article>
+<article><img src="crew-3.webp" alt="" loading="lazy" width="768" height="512"><h4>餐饮与后厨团队</h4><p>主厨、烘焙师与餐厅团队策划航段菜单，协助处理饮食偏好及过敏原查询。</p></article>
+<article><img src="crew-4.webp" alt="" loading="lazy" width="768" height="512"><h4>海上医疗团队</h4><p>由北辰海事医疗中心首席医学专家领衔，配备急诊医生与护理人员。船上医疗站全天应急值守，配有逐光舸专属医疗直升机，可视航区、天气与救援协调情况安排紧急转运。</p></article>
+</div></section>
+<p class="guest-teaser">更多特邀惊喜嘉宾，敬请期待。</p>
+<div class="company-actions"><button id="hide-company" type="button">收起阵容</button></div>
+</section>
+<dialog id="booking" class="series-fares" aria-labelledby="booking-title"><div class="fare-dialog-heading"><h3 id="booking-title">预订咨询</h3><form method="dialog"><button type="submit" autofocus>关闭</button></form></div><p>客服邮箱（演示）</p><strong>ChasingLight@CL.com</strong><p><strong>公众号预订（演示）</strong></p><p>在微信搜索「逐光舸」，进入公众号菜单「航程预订」，选择航段与舱型，向客服提交咨询。</p><p>本作品仅供体验，暂不受理实际预订。</p></dialog>
+<dialog id="fares" class="series-fares" aria-labelledby="fares-title">
+<div class="language-switch" role="group" aria-label="语言 / Language"><button type="button" data-lang="zh-CN" aria-pressed="true" aria-label="中文">CH</button><button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button></div>
+<div class="fare-dialog-heading"><h3 id="fares-title">分段票价、岸上住宿与返程</h3><form method="dialog"><button type="submit" autofocus>关闭</button></form></div>
+<p>逐光舸沿四段单向航程一路向前。每段只在起点办理登船、在终点办理离船。中途站为同一航段的停留点，按行程安排岸上游览与返船。每段轮换演出阵容与活动形式，全新的游玩体验，带给你更丰富的海上之旅！</p>
+<p><strong>前三段单段旅客。</strong>抵达该段终点后将安排两晚酒店住宿，并提供下船接驳和机场送机。随后统一搭乘项目安排的航班，返回所购航程的出发城市。</p>
+<p><strong>续航旅客。</strong>所选行程覆盖三个及以上港口时，可参加项目组织的岸上体验。需在陆地过夜的行程含酒店住宿。在前三段的终点结束行程时，统一安排返程航班和接驳。</p>
+<p><strong>纽约终点。</strong>靠港后离船解散。纽约的住宿和返程交通由旅客自行安排。</p>
+<p>票价以美元／人计，按双人入住计算，含基本餐饮及各段所列服务。船票按以下四段定价，内舱房与海景房分别计价。实际售价以订票时公布为准。</p>
+<div class="activity-scroll" tabindex="0" role="region" aria-label="分段票价表，可横向滚动">
+<table class="activity-table"><caption>四段单向航程参考价</caption><thead><tr><th scope="col">航程</th><th scope="col">航程日次</th><th scope="col">内舱房起价</th><th scope="col">海景房起价</th></tr></thead><tbody id="fare-rows"></tbody></table>
+</div></dialog>
+<aside id="route-map" aria-label="逐光舸航迹">
+<div class="map-heading"><button id="map-handle" type="button" title="拖动航迹窗，也可用方向键移动，按 Home 复位">逐光舸航迹 <span aria-hidden="true">⠿</span></button><span id="map-stop" aria-live="polite"></span></div>
+<svg viewBox="0 0 660 300" role="img" aria-label="世界岸线与航线示意">
+<g id="map-world"></g><path id="map-route"/><path id="map-trail" pathLength="100"/><g id="map-ports"></g>
+</svg>
+</aside>
+<div id="voyage" class="voyage">
+<h2>从广州启航，向纽约逐光</h2>
+<p>从南海启航，把海图上的地名变成亲历的故事。听珠江船歌响起，踏上爱琴海的火山岛，沿维京人的海路向北，再随逐光舸横渡大西洋。当天际线从海雾里升起，你会亲眼看见，海洋曾怎样改变世界。</p>
+
+<div id="stops" class="itinerary-layout"><nav class="port-timeline" aria-label="驻留点"><h3>驻留点</h3>
+<ol class="ports" aria-label="航线驻留顺序">
+<li>广州</li><li>新加坡</li><li>亚喀巴</li><li>塞得港</li><li>圣托里尼</li><li>比雷埃夫斯</li><li>马拉加</li><li>波尔图</li><li>卑尔根</li><li>雷克雅未克</li><li>纽约</li>
+</ol>
+<figure id="coastal-story">
+  <div class="story-heading">
+    <h4>海岸小剧场</h4>
+    <div class="story-controls"><button id="previous-story" type="button" aria-label="上一幕" title="上一幕"><span class="story-triangle" aria-hidden="true"></span></button><button id="next-story" type="button" aria-label="下一幕" title="下一幕"><span class="story-triangle" aria-hidden="true"></span></button></div>
+  </div>
+  <div class="story-drawing" aria-hidden="true"></div>
+  <figcaption></figcaption>
+</figure></nav><div class="itinerary-content">
+<details class="travel-info"><summary>注意事项</summary>
+<p><strong class="drill-title">安全演练。</strong>每段航程启航当日，新登船与续航旅客均须参加全船安全演练。集合时间、地点和流程以船方指令为准。</p>
+<p><strong>北极星会员 · 首日注册。</strong>航程首日注册成为逐光舸北极星会员，即可享受专属管家服务。从船上活动到旅途细节，管家会按你的喜好协助安排，让这趟海上旅程更舒适，也更值得回味。</p>
+<p><strong>船上消费与结账。</strong>凭房卡记账，船上消费统一以美元计价和结算。首次消费前需预存 100 美元。离船前请到自助服务机核对账单并结清。</p>
+<p><strong>快速离船。</strong>每人次 20 美元，可选择快速离船服务，节省等待时间。</p>
+<p><strong>上下船站点。</strong>仅在广州、新加坡、比雷埃夫斯、雷克雅未克和纽约按所选航程办理登船或离船。</p>
+<p><strong>活动通知。</strong>船上活动时间以逐光舸官方微信公众号发布为准。</p>
+</details>
+<details class="travel-info ship-services"><summary>船上服务与开放空间</summary>
+<section id="ship-dining" class="schedule-group"><h4>船上餐饮</h4><p></p>
+</section>
+<section class="schedule-group"><h4>多语种讲解</h4>
+<p><span>登船后可在3 层宾客服务中心领取实时讲解耳机。</span> <span>每副押金 20 美元，归还耳机时退还。</span></p></section>
+<section class="schedule-group"><h4>横渡约定</h4><p>每段航程均设一次纪念征集。旅客可通过逐光舸公众号「横渡约定」栏目提交航程影像与文字。所选航程结束时，逐光舸将以投稿内容制作个人纪念品，作为旅程赠礼。</p></section>
+<section class="schedule-group"><h4>海天训练</h4>
+<p>海天训练室按七天为一轮排课。每节课分为两个课时：前 60 分钟为公共课时，向全体乘客开放；后 60 分钟为会员课时。北极星会员可参加完整课程。</p>
+<div class="activity-scroll" tabindex="0" role="region" aria-label="海天训练课程表，可横向滚动">
+<table class="activity-table training-table"><caption>海天训练课程表</caption>
+<thead><tr><th scope="col">课次</th><th scope="col">09:30–11:30</th><th scope="col">14:30–16:30</th><th scope="col">19:30–21:30</th></tr></thead>
+<tbody>
+<tr><th scope="row">第 1 天</th><td>五禽戏基础</td><td>垫上普拉提</td><td>中国古典舞基础</td></tr>
+<tr><th scope="row">第 2 天</th><td>哈他瑜伽</td><td>爵士舞基础</td><td>Hip-hop 街舞基础</td></tr>
+<tr><th scope="row">第 3 天</th><td>八段锦</td><td>武术基本功</td><td>流行舞编舞入门</td></tr>
+<tr><th scope="row">第 4 天</th><td>全身功能性训练</td><td>垫上普拉提</td><td>中国古典舞身韵</td></tr>
+<tr><th scope="row">第 5 天</th><td>流瑜伽</td><td>爵士舞组合</td><td>Hip-hop 街舞组合</td></tr>
+<tr><th scope="row">第 6 天</th><td>平衡与核心稳定训练</td><td>太极拳基础</td><td>流行舞编舞入门</td></tr>
+<tr><th scope="row">第 7 天</th><td>全身拉伸与柔韧训练</td><td>低冲击有氧舞蹈</td><td>舞蹈组合复习与展示</td></tr>
+</tbody></table></div></section>
+<section class="schedule-group"><h4>潮声歌房 · 七日声乐计划</h4><p>面向全体乘客开放。七课循环，可从任意一课加入。</p>
+<table class="voice-table"><caption>声乐课表</caption><thead><tr><th scope="col">课次</th><th scope="col">课题</th><th scope="col">课堂体验</th></tr></thead><tbody>
+<tr><th scope="row">第 1 课</th><td>气息与姿态</td><td>用舒适的音高唱完一句长音。</td></tr>
+<tr><th scope="row">第 2 课</th><td>听音与音准</td><td>跟随钢琴回唱三个音的小乐句。</td></tr>
+<tr><th scope="row">第 3 课</th><td>咬字与节奏</td><td>把海员号子的歌词先念后唱。</td></tr>
+<tr><th scope="row">第 4 课</th><td>共鸣与音色</td><td>用哼鸣找到自然、放松的声音。</td></tr>
+<tr><th scope="row">第 5 课</th><td>分句与表达</td><td>给同一句歌词试两种停顿和语气。</td></tr>
+<tr><th scope="row">第 6 课</th><td>二声部合唱</td><td>一组保持旋律，另一组唱回应句。</td></tr>
+<tr><th scope="row">第 7 课</th><td>海上沙龙</td><td>任选独唱、对唱或旁听，分享这一周最喜欢的乐句。</td></tr>
+</tbody></table></section>
+<section class="schedule-group"><h4>潮声乐队 · 七日合奏计划</h4><p>从认识乐器到完成一首合奏曲。七课轮换开放，可按兴趣选课，现场提供练习乐器。</p><ol><li>合奏入门与乐器分工</li><li>鼓组节拍与贝斯律动</li><li>键盘和弦与伴奏</li><li>吉他扫弦与分解和弦</li><li>主旋律与声部配合</li><li>排练与舞台监听</li><li>海上乐队合演</li></ol></section>
+<section class="schedule-group"><h4>甲板光影 · 私人旅行跟拍</h4><p>把甲板上的海风、靠在栏杆边的笑意，留给镜头。专业摄影师陪拍 30 分钟，含 6 张精修电子照片，每场 US$39。</p><p>北极星会员每人每段航程可获赠一次跟拍，由专属管家协助预约拍摄时间及地点。其他旅客可到3 层宾客服务中心预约。</p></section>
+<section class="schedule-group"><h4>更多公共空间</h4><p>以下为船上每日开放时间。</p>
+<dl class="amenities">
+<div><dt>水疗中心（SPA）</dt><dd>按摩与水疗护理</dd><dd class="space-hours">09:00–21:00</dd></div>
+<div><dt>健身中心</dt><dd>有氧与力量训练</dd><dd class="space-hours">06:00–22:00</dd></div>
+<div><dt>室内泳池与露天泳池</dt><dd>自在畅游，也可在露天泳池边欣赏海景</dd><dd class="space-hours">08:00–19:00</dd></div>
+<div><dt>甲板攀岩墙</dt><dd>体验甲板上的攀岩挑战</dd><dd class="space-hours">10:00–17:00</dd></div>
+<div><dt>拳击训练室</dt><dd>练习基本拳法、步法与沙袋训练</dd><dd class="space-hours">09:00–20:00</dd></div>
+<div><dt>海上儿童俱乐部</dt><dd>儿童游戏与亲子活动</dd><dd class="space-hours">09:00–20:00</dd></div>
+<div><dt>甲板游乐区</dt><dd>户外游乐设施</dd><dd class="space-hours">09:00–18:00</dd></div>
+<div><dt>棋牌室</dt><dd>棋类与纸牌</dd><dd class="space-hours">09:00–23:00</dd></div>
+<div><dt>桌游室</dt><dd>请提前一天预约，工作人员会按游戏类型与人数匹配同桌玩家。</dd><dd class="space-hours">10:00–23:00</dd></div>
+<div><dt>潮声歌房（卡拉 OK 包厢）</dt><dd>可独唱，也可与旅伴合唱</dd><dd class="space-hours">12:00–01:00</dd></div>
+<div><dt>海天训练室</dt><dd>每日海天训练课程</dd><dd class="space-hours">09:00–22:00</dd></div>
+<div><dt>多功能球类运动区</dt><dd>台球区、乒乓球区和匹克球场</dd><dd class="space-hours">09:00–21:00</dd></div>
+<div><dt>海景网络咖啡厅</dt><dd>公共电脑及上网服务</dd><dd class="space-hours">08:00–23:00</dd></div>
+<div><dt>酒吧与休闲廊</dt><dd>饮品与休憩</dd><dd class="space-hours">11:00–01:00</dd></div>
+<div><dt>手作工坊</dt><dd>拼豆、拼图、蜡烛制作与绘本填色</dd><dd class="space-hours">10:00–20:00</dd></div>
+<div><dt>海景观澜廊</dt><dd>临窗观海与安静休憩</dd><dd class="space-hours">06:00–23:00</dd></div>
+<div><dt>静心休息区</dt><dd>适合小憩、冥想与舒缓拉伸</dd><dd class="space-hours">08:00–22:00</dd></div>
+<div><dt>露天日光甲板</dt><dd>日光躺椅与海风休息区</dd><dd class="space-hours">08:00–18:00</dd></div>
+<div><dt>海景阅读咖啡吧</dt><dd>阅读与咖啡</dd><dd class="space-hours">08:00–22:00</dd></div>
+<div><dt>干蒸桑拿室</dt><dd>干蒸休憩</dd><dd class="space-hours">09:00–21:00</dd></div>
+<div><dt>免税商店</dt><dd>船上免税购物</dd><dd class="space-hours">10:00–22:00</dd></div>
+<div><dt>电玩游戏厅</dt><dd>街机与电子游戏</dd><dd class="space-hours">10:00–23:00</dd></div>
+<div><dt>会议室</dt><dd>位于 3 层。请提前通过宾客服务中心预约。</dd><dd class="space-hours">09:00–20:00</dd></div>
+<div><dt>星盘推演室</dt><dd>陈设宇宙科普、行星形成与演化展项，设星图与天体模型，亦举办星河夜课。</dd><dd class="space-hours">10:00–21:30</dd></div>
+</dl></section><details class="schedule-group" id="game-guide"><summary>船上游戏指南</summary><dl class="amenities"></dl></details></details>
+<details class="travel-info" id="deck-guide"><summary>船舱布局</summary>
+<section class="schedule-group"><h4>船舱内部示意图速览</h4>
+<p class="deck-route-note">虚线箭头表示通往前后步梯的疏散方向。实际集合点及疏散指引以船上标识和船员指令为准。</p>
+<label for="deck-select">选择楼层</label>
+<select id="deck-select"><option value="3">Deck 03</option><option value="4">Deck 04</option><option value="5">Deck 05</option><option value="6">Deck 06</option><option value="7">Deck 07</option><option value="8">Deck 08</option><option value="9">Deck 09</option><option value="10">Deck 10</option><option value="11">Deck 11</option><option value="12">Deck 12</option><option value="13">Deck 13</option></select>
+<div class="deck-panel" data-deck="3"><h5>登船、餐饮与宾客服务</h5><figure class="deck-plan" aria-label="开放空间示意图"><div class="deck-orientation"><span>船尾</span><span>船首</span></div><div class="deck-hull deck-cross-level">
+  <div class="deck-wing deck-aft"><div class="deck-room">星槎点餐厅</div><div class="deck-room">宾客服务中心</div><div class="deck-room">会议室</div></div>
+  <div class="deck-room deck-atrium"><strong>登船中庭</strong><span>3–5 层 · 中庭底层</span></div>
+  <div class="deck-wing deck-forward"><div class="deck-room">登船舷门</div><div class="deck-room">医疗中心</div></div>
+</div>
+<div class="deck-links"><button type="button" data-deck-jump="4">查看 4 层环廊</button><button type="button" data-deck-jump="5">查看 5 层环廊</button></div></figure></div>
+<div class="deck-panel" data-deck="4" hidden><h5>剧场、宴会与餐厅</h5><figure class="deck-plan" aria-label="开放空间示意图"><div class="deck-orientation"><span>船尾</span><span>船首</span></div><div class="deck-hull deck-cross-level">
+  <div class="deck-wing deck-aft"><div class="deck-room">百味食集</div><div class="deck-room">市舶宴厅</div><div class="deck-room">天福民俗馆</div><div class="deck-room">南海祈风厅</div><div class="deck-room">海神幻映厅</div></div>
+  <div class="deck-room deck-atrium deck-upper"><strong>登船中庭</strong><span>挑空 · 4 层环廊</span></div>
+  <div class="deck-wing deck-forward"><div class="deck-room deck-theatre"><strong>逐光大剧场</strong><span>4–5 层 · 舞台与池座</span></div></div>
+</div>
+<div class="deck-links"><button type="button" data-deck-jump="3">查看 3 层中庭</button><button type="button" data-deck-jump="5">查看 5 层看台</button></div></figure></div>
+<div class="deck-panel" data-deck="5" hidden><h5>内舱房与海景房</h5><figure class="deck-plan" aria-label="开放空间示意图"><div class="deck-orientation"><span>船尾</span><span>船首</span></div><div class="deck-hull deck-cross-level">
+  <div class="deck-wing deck-aft"><div class="cabin-rooms"><span>海景房</span></div><div class="deck-passage">客舱走廊</div><div class="cabin-rooms inside-rooms"><span>内舱房</span></div><div class="deck-passage">客舱走廊</div><div class="cabin-rooms"><span>海景房</span></div></div>
+  <div class="deck-room deck-atrium deck-upper"><strong>登船中庭</strong><span>挑空 · 5 层环廊</span></div>
+  <div class="deck-wing deck-forward"><div class="deck-room deck-theatre deck-upper"><strong>逐光大剧场</strong><span>5 层 · 楼座看台</span></div></div>
+</div>
+<div class="deck-links"><button type="button" data-deck-jump="3">查看 3 层中庭</button><button type="button" data-deck-jump="4">查看 4 层剧场</button></div></figure></div>
+<div class="deck-panel" data-deck="6" hidden><h5>内舱房与家庭海景房</h5><figure class="deck-plan" aria-label="开放空间示意图"><div class="deck-orientation"><span>船尾</span><span>船首</span></div><div class="deck-hull"><div class="cabin-rooms"><span>家庭海景房</span></div><div class="deck-passage">客舱走廊</div><div class="cabin-rooms inside-rooms"><span>内舱房</span></div><div class="deck-passage">客舱走廊</div><div class="cabin-rooms"><span>家庭海景房</span></div></div></figure></div>
+<div class="deck-panel" data-deck="7" hidden><h5>内舱房与连通式海景房</h5><figure class="deck-plan" aria-label="开放空间示意图"><div class="deck-orientation"><span>船尾</span><span>船首</span></div><div class="deck-hull"><div class="cabin-rooms"><span>连通式海景房</span></div><div class="deck-passage">客舱走廊</div><div class="cabin-rooms inside-rooms"><span>内舱房</span></div><div class="deck-passage">客舱走廊</div><div class="cabin-rooms"><span>连通式海景房</span></div></div></figure></div>
+<div class="deck-panel" data-deck="8" hidden><h5>内舱房与舒适海景房</h5><figure class="deck-plan" aria-label="开放空间示意图"><div class="deck-orientation"><span>船尾</span><span>船首</span></div><div class="deck-hull"><div class="cabin-rooms"><span>舒适海景房</span></div><div class="deck-passage">客舱走廊</div><div class="cabin-rooms inside-rooms"><span>内舱房</span></div><div class="deck-passage">客舱走廊</div><div class="cabin-rooms"><span>舒适海景房</span></div></div></figure></div>
+<div class="deck-panel" data-deck="9" hidden><h5>亲子、科考与观星</h5><figure class="deck-plan" aria-label="开放空间示意图"><div class="deck-orientation"><span>船尾</span><span>船首</span></div><div class="deck-hull"><ul class="deck-zones"><li>星盘推演室</li><li>深蓝实验室</li><li>儿童俱乐部</li></ul><div class="deck-passage">公共通道</div><ul class="deck-zones"><li>电玩游戏厅</li><li>手作工坊</li><li>水手工坊</li></ul></div></figure></div>
+<div class="deck-panel" data-deck="10" hidden><h5>免费自助餐、音乐与休闲</h5><figure class="deck-plan" aria-label="开放空间示意图"><div class="deck-orientation"><span>船尾</span><span>船首</span></div><div class="deck-hull"><ul class="deck-zones"><li>潮声歌房</li><li>棋牌室</li><li>四时食坊 · 免费自助</li></ul><div class="deck-passage">公共通道</div><ul class="deck-zones"><li>海景网络咖啡厅</li><li>桌游室</li><li>酒吧与休闲廊</li></ul></div></figure></div>
+<div class="deck-panel" data-deck="11" hidden><h5>泳池、健身与水疗</h5><figure class="deck-plan" aria-label="开放空间示意图"><div class="deck-orientation"><span>船尾</span><span>船首</span></div><div class="deck-hull"><ul class="deck-zones"><li>健身中心</li><li>室内泳池</li><li>水疗中心与桑拿室</li></ul><div class="deck-passage">公共通道</div><ul class="deck-zones"><li>拳击训练室</li><li>海天训练室</li><li>露天泳池</li></ul></div></figure></div>
+<div class="deck-panel" data-deck="12" hidden><h5>露天运动与观海</h5><figure class="deck-plan" aria-label="开放空间示意图"><div class="deck-orientation"><span>船尾</span><span>船首</span></div><div class="deck-hull"><ul class="deck-zones"><li>船首观景区</li><li>日光甲板与观澜廊</li><li>球类运动区</li></ul><div class="deck-passage">公共通道</div><ul class="deck-zones"><li>静心休息区</li><li>阅读咖啡吧与免税商店</li><li>攀岩墙与甲板游乐区</li></ul></div><div class="deck-links"><button type="button" data-deck-jump="13">查看 13 层停机坪</button></div></figure></div>
+<div class="deck-panel" data-deck="13" hidden>
+  <h5>船首半层平台</h5>
+  <figure class="deck-plan" aria-label="船首半层平台">
+    <div class="deck-orientation"><span>船尾</span><span>船首</span></div>
+    <div class="deck-hull helideck-outline">
+      <div class="helideck-platform">
+        <strong class="deck-stairs">前区步梯</strong>
+        <div class="helideck-zone">
+          <span class="helipad-mark" aria-hidden="true">H</span>
+          <span>应急直升机起降区</span>
+        </div>
+      </div>
+    </div>
+    <div class="deck-links"><button type="button" data-deck-jump="12">返回 12 层</button></div>
+  </figure>
+</div>
+</section></details>
+<details class="travel-info"><summary>全程时间线</summary>
+<div class="activity-scroll" tabindex="0" role="region" aria-label="全程时间线，可横向滚动">
+<table class="activity-table passage-table"><caption>从广州到纽约</caption><thead><tr><th scope="col">航段</th><th scope="col">航程日次</th><th scope="col">海上安排</th></tr></thead><tbody id="passage-rows"></tbody></table></div>
+</details>
+
+<div id="chapters"></div></div></div>
+</div>
+
+</section>
+<footer class="fiction-note">原创虚构邮轮旅行产品 · 作品展示</footer>
+</body>
+</html>
