@@ -150,7 +150,7 @@ html:lang(en) .port-timeline button{overflow-wrap:anywhere}
 @media(max-width:720px){
  .cast-pair{flex-direction:column;gap:1.5rem}
  .cast-profile{grid-template-columns:minmax(80px,29%) minmax(0,1fr)}
- .voice-table :is(td,th){font-size:.88rem;padding:.3em}
+ .voice-table :is(td,th){font-size:.88rem;padding:.3em;overflow-wrap:anywhere}
  html:lang(en) #narration{font-size:clamp(1rem,4.5vw,1.8rem)}
 }
 .fiction-note{padding:12px 16px 64px;text-align:center;color:#536661;font-size:.78rem;letter-spacing:.04em}
